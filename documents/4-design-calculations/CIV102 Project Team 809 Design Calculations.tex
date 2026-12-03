@@ -1,3 +1,7 @@
+% why so many comments?
+% someone else is using this document to learn LaTeX
+% hence they are there as guidance
+
 \documentclass{scrartcl}
 \usepackage{../brendan}
 
@@ -10,8 +14,7 @@
 
 \newpage
 
-\section{Hand Calculations} \vspace{-0.5em}
-\subsection{Design 0} \vspace{-0.5em}
+\section{Design 0} \vspace{-0.5em} \label{d0}
 Here are our hand calculations to determine the \textbf{FoS against failure} and \textbf{failure mode} for Design 0 under a moving $400\unit{N}$ train according to Load Case 1. 
 \vspace{-0.5em}
 \enlargethispage{3cm} % this feels so wrong to do but that's ok
@@ -20,6 +23,7 @@ Here are our hand calculations to determine the \textbf{FoS against failure} and
 \begin{center}
     \includegraphics[width=\linewidth, height=0.9\textheight, keepaspectratio]{../images/handwritten-1-FINAL.png}
 \end{center}
+\newpage % this also feels wrong oh well
 \paragraph{Summary.} As shown above, the failure mode for \textbf{Design 0} is \answerbox{\textbf{Flange Buckling}}$\,$, with an FoS of $0.617$. Here is a typeset version of the table from above.
 \begin{center}
 \begin{tabular}{clccc}
@@ -37,50 +41,51 @@ Case & Failure mode & Applied (MPa) & Crit (MPa) & FOS \\
 8 & Web shear buckling & 1.499 & 5.26 & 3.51 \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{center} \vspace{2em} % here i do this so the bottom doesn't have as much extra space
 
-\subsection{Our Design}
-\begin{note}
-    These calculations are done to determine the \textbf{FoS against failure} and \textbf{failure mode} for our final design under a train loaded according to the base case of Load Case 2.
-\end{note}
-
-\newpage
-\section{Evidence of Programming}
-\subsection{Design 0}   
-Here is the code output of \textbf{all intermediate calculations} performed in the hand calculations of Design 0 under a moving $400\unit{N}$ train according to Load Case 1. You can also see the code output for all \textbf{FoS values} along the bridge for Load Case 1.
+This matches our code output for \textbf{Design 0}.
 \begin{center}
     \includegraphics[width=\linewidth]{../images/codeoutput-1.png}
 \end{center}
-Here is a graphical presentation of all \textbf{shear force capacities} and \textbf{bending moment capacities} of Design 0 for Load Case 1.
+
+\newpage % so this text appears on the same page as the envelopes
+Here are the \textbf{shear force} and \textbf{bending moment envelopes} that we used to determine the train position at which to perform these hand calculations.
 \begin{center}
     \makebox[\linewidth][c]{\includegraphics[width=\dimexpr\linewidth+2\btCodeGrow\relax]{../images/plots1a.png}}
 \end{center}
 \begin{center}
     \makebox[\linewidth][c]{\includegraphics[width=\dimexpr\linewidth+2\btCodeGrow\relax]{../images/plots1b.png}}
 \end{center}
+% two separate images because originally they were split betweeen pages, but our document layout/structure has since been modified. 
 
-\subsection{Our Design}
-\textbf{[TEMP]} Here the code output for all \textbf{FoS values} along the bridge for Load Case 2.
-\begin{center}
-    \includegraphics[width=\linewidth]{../images/co1copy.png}
-\end{center}
+\newpage
+\section{Our Design} \label{df}
+% ------------------------------------------------------------
+% identical to the section above, but with our design
+% THE ENVELOPES ARE ALREADY IN documents/images/ (good luck finding them), PLEASE DELETE THE ONES THAT SHOW UP IN DOCUMENTS BEFORE COMMITING
+% please switch your terminal to light mode before taking the screenshot of results, DO show yourself running python3 calcsfinal.py. you could also just temp. change your vscode to a light theme and use the built-in terminal
+% please fix the image of handwritten the work (claude?) by:
+%  -> crop image (yourself)
+%  -> brighten image background so it blends more with pure white
+%  -> brighten image to remove shadows
+%  -> remove intrusive erased work
+%  -> slightly darken pencil markings 
+%  -> in the design 0 calcs it also made the grid lines bluer, however this is not a requirement
+%  -> make sure you tell claude to keep the image as close as it can to resembling real, scanned, handwritten work (so it doesn't do risky edits, such as removing the erased pencil marks spanning multiple boxes)
+%  -> add red box around failure mode (yourself)
+%  -> label box as failure mode (yourself)
+% ------------------------------------------------------------
 
-\textbf{[TEMP]} Here is a graphical presentation of all \textbf{shear force capacities} and \textbf{bending moment capacities} of our design for Load Case 2.
-\begin{center}
-    \makebox[\linewidth][c]{\includegraphics[width=\dimexpr\linewidth+2\btCodeGrow\relax]{../images/plots1a.png}}
-\end{center}
-\begin{center}
-    \makebox[\linewidth][c]{\includegraphics[width=\dimexpr\linewidth+2\btCodeGrow\relax]{../images/plots1b.png}}
-\end{center}
-
-\subsection{Our Scripts}
+\newpage
+\section{Our Scripts}
 \begin{foreword}
-    The repository containing all of our \mintinline{text}{.py} and \mintinline{text}{.tex} files can be found \href{https://github.com/Car-XY/CIV-GOATS-Bridge-Sim}{here}. We also built a frontend for our program, which has been deployed \href{https://car-xy.github.io/CIV-GOATS-Bridge-Sim/}{here}.
+    The repository containing all of our \mintinline{text}{.py} and \mintinline{text}{.tex} files can be found \href{https://github.com/Car-XY/CIV-GOATS-Bridge-Sim}{here}, if you would prefer to read it there. 
 \end{foreword}
-\paragraph{Script 1.} Here is our main script, \mintinline{text}{algorithm.py}, which contains all of the required functions as per the MATLAB pseudocode. The libraries we used were NumPy and Matplotlib.
-\input{algorithm.tex}
-
-\paragraph{Script 2.} Here is our helper script, \mintinline{text}{calc.py}, which outputs all of the results
-\input{calc.tex} 
+\paragraph{Script} Here is our main script, \mintinline{text}{algorithm.py}, which contains all of the required functions as per the MATLAB pseudocode. The libraries we used were NumPy and Matplotlib.
+\input{algorithm.tex} % wow theres syntax hightlighting so cool wow
+\vspace{1em}
+\begin{remark}
+    We have two helper scripts \mintinline{text}{calc.py} and \mintinline{text}{calcsfinal.py} which were used to format the output for sections \ref{d0} and \ref{df} as required. 
+\end{remark}
 
 \end{document}

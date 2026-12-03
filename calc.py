@@ -87,4 +87,10 @@ ybar, ybot, ytop, I, Qcent, Qglue = sectional_properties(bft, tft, bfb, tfb, hw,
 S_tens, S_comp, T_max, T_gmax, S_buck1, S_buck2, S_buck3, T_buck = capacities(bft, tft, tw, hw, sw, a, ytop)
 Mf_tens, Mf_comp, Vf_shear, Vf_glue, Mf_buck1, Mf_buck2, Mf_buck3, Vf_buckV = failure_envelopes(S_tens, S_comp, T_max, T_gmax, S_buck1, S_buck2, S_buck3, T_buck, I, ybot, ytop, Qcent, Qglue, tw, bg, tft)
 
-output_plots(x, SFDi, BMDi, Mf_tens, Mf_comp, Vf_shear, Vf_glue, Mf_buck1, Mf_buck2, Mf_buck3, Vf_buckV, filename="design0_LC1.png")
+# plot the envelopes (SFE and BME) instead of one diagram per train position:
+# every=1 so both envelope rows get drawn, and +/- SFD so the shear envelope shows on both sides
+import algorithm
+_shear, _moment = algorithm.shear_subplot, algorithm.moment_subplot
+algorithm.shear_subplot = lambda *args, **kwargs: _shear(*args, every=1, **kwargs)
+algorithm.moment_subplot = lambda *args, **kwargs: _moment(*args, every=1, **kwargs)
+output_plots(x, np.vstack([SFD, -SFD]), BMD[np.newaxis, :], Mf_tens, Mf_comp, Vf_shear, Vf_glue, Mf_buck1, Mf_buck2, Mf_buck3, Vf_buckV, filename="design0_LC1.png")
