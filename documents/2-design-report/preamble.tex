@@ -48,8 +48,10 @@
 
 % GRADIENTS
 % THANKS SO MUCH LATEX STACK EXCHANGE I BARELY UNDERSTAND THIS LOL
+% nvm i understand this now its actually not that bad at all
+% just why is the syntax so evil :(
 \usetikzlibrary{fadings}
-\definecolor{GradGreen}{RGB}{196,150,12} % green except its not
+\definecolor{GradGreen}{RGB}{205,25,160} % green except its not
 \pgfdeclarehorizontalshading{btgrad}{100bp}{color(0bp)=(GradGreen); color(38bp)=(GradGreen); color(62bp)=(NumAccent); color(100bp)=(NumAccent)}
 \newcounter{gradtext}
 \newcommand{\gradtext}[1]{%
@@ -83,3 +85,24 @@
 \AddToHook{env/minted/begin}{\RenewDocumentCommand{\textcolor}{o m m}{%
   \ifcsname btOL:#2\endcsname\edef\btOLc{\csname btOL:#2\endcsname}\btOrigTextcolor[RGB]{\btOLc}{#3}%
   \else\IfValueTF{#1}{\btOrigTextcolor[#1]{#2}{#3}}{\btOrigTextcolor{#2}{#3}}\fi}}
+
+% i hate tikz
+% for the flowchart its worth it i guess
+\definecolor{JrnPurple}{RGB}{112,62,150}
+\definecolor{JrnAmber}{RGB}{176,112,18}
+\definecolor{JrnGreen}{RGB}{38,128,72}
+\tikzset{
+  jrn/.style={draw, rounded corners=3pt, line width=0.8pt, align=center,
+              minimum width=2.6cm, minimum height=1.0cm, inner sep=2pt},
+  jstart/.style={jrn, draw=HeadSlate, fill=HeadSlate!6},
+  jkept/.style={jrn, draw=NumAccent, fill=NumAccent!7},
+  jbad/.style={jrn, draw=ThmBlue, fill=ThmBlue!7},
+  jalt/.style={jrn, draw=JrnPurple, fill=JrnPurple!8, line width=1.6pt},
+  jcand/.style={jrn, draw=JrnAmber, fill=JrnAmber!8},
+  jfinal/.style={jrn, draw=JrnGreen, fill=JrnGreen!9, line width=1.6pt},
+  jarr/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, draw=HeadSlate!70},
+  jdash/.style={jarr, dashed},
+  jlab/.style={font=\footnotesize, text=HeadSlate, align=left, inner sep=3pt},
+}
+\newcommand{\jnode}[2]{\textbf{#1}\\#2\,N}
+\newcommand{\jwhy}[1]{\textit{\color{ThmBlue}#1}}

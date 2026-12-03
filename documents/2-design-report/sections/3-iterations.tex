@@ -1,7 +1,162 @@
+\newpage
 \section{Design Iterations}
+There are lots of design decisions we had to make, leading to some failed experiments in our design process. Our design process can be summarized through the following flowchart.
 
-\subsection{temp 1}
-\subsection{temp 2}
-\subsection{temp 3}
-\subsection{temp 4}
-\subsection{temp 5}
+% this took OVER AN HOUR by the way. ONE FLOWCHART. ONE. O N E
+% granted it's because i've never made one in tikz before its actually not that bad i think tikz is all fear mongering
+% unless ur learning for the first time
+% but isn't everything that way when you're first learning?
+\begin{figure}[!htbp]
+\centering
+\makebox[\linewidth][c]{
+\begin{tikzpicture}
+  \node[jstart] (d0)  at (0,1)        {\jnode{Design 0}{248}};
+  \node[jkept]  (d1)  at (0,-3.2)     {\jnode{Design 1}{902}};
+  \node[jbad]   (d1b) at (6,-3.2)     {\jnode{Design 1b}{853}};
+  \node[jkept]  (d2)  at (0,-6.8)     {\jnode{Design 2}{1021}};
+  \node[jalt]   (m1)  at (-6,-11)     {\jnode{M1}{1368}};
+  \node[jkept]  (v1)  at (0,-11)      {\jnode{V1}{1295}};
+  \node[jfinal] (v1s) at (0,-15)      {\jnode{V1S (final)}{1295}};
+  \node[jcand]  (g1)  at (6,-15)      {\jnode{G1}{1215}};
+
+  \draw[jarr] (d0) -- node[jlab, right] {\jwhy{deck buckles between webs}\\webs 80\,$\to$\,64\,mm apart\\second deck layer\\depth 76\,$\to$\,100\,mm} (d1);
+  \draw[jarr] (d1) -- node[jlab, above, align=center] {\jwhy{compression at midspan}\\depth 100\,$\to$\,120\,mm} (d1b);
+  \draw[jarr] (d1) -- node[jlab, right] {\jwhy{compression at midspan}\\haunch: 100\,mm at ends,\\135\,mm in the middle} (d2);
+  \draw[jdash] (d1b.south) |- node[jlab, right, pos=0.25] {\jwhy{shear buckling at ends}\\lesson: taller webs\\only in the middle} (d2.east);
+  \draw[jarr] (d2) -- node[jlab, right] {\jwhy{shear buckling at ends}\\diaphragms 400\,$\to$\,100\,mm\\\quad near the supports\\deck layer only in the\\\quad middle ($x = 80$--$1120$)\\8\,mm glue tabs} (v1);
+  \draw[jarr] (d2.west) -| node[jlab, right, pos=0.75] {\jwhy{shear buckling at ends}\\ends 100\,$\to$\,60\,mm deep\\doubled webs near supports\\middle 135\,$\to$\,143\,mm deep\\diaphragms every 200\,mm} (m1.north);
+  \draw[jarr] (v1) -- node[jlab, right] {\jwhy{over our glue budget}\\extra deck layer glued\\in four 15\,mm stripes} (v1s);
+  \draw[jarr] (v1.east) -| node[jlab, right, pos=0.75] {\jwhy{over our glue budget}\\ends 100\,$\to$\,120\,mm deep\\middle 135\,$\to$\,130\,mm deep\\deck layer $x = 110$--$1090$\\5\,mm glue tabs} (g1.north);
+  \draw[jdash] (g1) -- node[jlab, above, align=center] {fallback} (v1s);
+\end{tikzpicture}}
+\label{fig:design-path}
+\end{figure}
+
+In this section we will only discuss \textbf{Design 1}, \textbf{Design 1b}, \textbf{Design 2}, and \textbf{Desgin M1}, as the rest are all fallbacks of our final design. 
+
+\subsection{Design 0$\quad$\scalebox{0.8}{[248\unit{N}]}} 
+\paragraph{Failure.} Design 0 failed due to buckling between webs ($248$\unit{N}) with compression ($417$\unit{N}) close behind. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Design 1$\quad$\scalebox{0.8}{[902\unit{N}]}} \vspace{-1em} 
+\textit{Design 0 $\to$ Design 1} \vspace{-1em}
+
+\paragraph{Changes.}
+\begin{itemize}[nosep]
+  \item Webs moved closer, from $80$ to $64$\unit{mm}. This raises $\sigma_{\text{cr}}$ by around $1.5\times$
+  \item Second deck layer along the full length. This raises deck buckling by around $4\times$ 
+  \item Depth increased from $76$ to $100$\unit{mm}. This raises $I$ to defend against compression.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % CROSS SECTION HERE
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % NEW FAILURES HERE
+\end{minipage}
+\end{figure} \vspace{-1em}
+
+\paragraph{Failure.} Compression at midspan now fails at (902\unit{N}), with shear
+buckling at the supports close behind (1021\unit{N}). It seems like we need even more depth to prevent compression. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Design 1b$\quad$\scalebox{0.8}{[853\unit{N}, REJECTED]}} \vspace{-1em} 
+\textit{Design 0 $\to$ Design 1 $\to$ Design 1b} \vspace{-1em}
+
+\paragraph{Changes.}
+\begin{itemize}[nosep]
+  \item Depth increased \textbf{again} from $100$ to $120$\unit{mm}. This raises $I$ to defend against compression.
+\end{itemize} \vspace{-1em}
+
+% \begin{figure}[!htbp] % dang it its on a new page :C
+% \centering
+% \begin{minipage}[c]{0.5\linewidth}\centering
+%     \includegraphics[width=0.9\textwidth]{example-image} % CROSS SECTION HERE
+% \end{minipage}\hfill
+% \begin{minipage}[c]{0.5\linewidth}\centering
+%     \includegraphics[width=0.9\textwidth]{example-image} % NEW FAILURES HERE
+% \end{minipage}
+% \end{figure} \vspace{-1em}
+% NO PICTURES THIS TIME AS IT'S ONE CHANGE
+
+\paragraph{Failure.} Compression at midspan now fails at 1118\unit{N}! But, taller webs buckle much earlier in shear (853\unit{N}). \textbf{This happens near the supports}.
+
+\begin{remark}
+    It seems like we want more depth in the middle but less near the supports...
+\end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Design 2$\quad$\scalebox{0.8}{[1021\unit{N}]}} 
+\textit{Design 0 $\to$ Design 1 $\to$ Design 2}
+
+\paragraph{Changes.} We use our knowledge gained from \textbf{Design 1} and \textbf{Design 1b}:
+\begin{itemize}[nosep]
+  \item The bridge now has \textbf{variable depth}. The bottom slopes down from $x=250$ to $x=440$\unit{mm}, giving us a minimum height of $100$ and maximum height of $135$\unit{mm}.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % CROSS SECTION HERE
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % NEW FAILURES HERE
+\end{minipage}
+\end{figure} 
+
+\paragraph{Failure.} The bridge no longer fails to compression (1270\unit{mm}), but now fails to web shear buckling near the supports (1021\unit{mm}). We haven't experimented much with the diaphragms yet...
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{M1 | "Maximum 1"$\quad$\scalebox{0.8}{[1368\unit{N}, REJECTED]}}
+\textit{Design 0 $\to$ Design 1 $\to$ Design 2 $\to$ M1} 
+\begin{foreword}
+    This is actually our strongest design, hence it's name! We tried to find more (M2, M3\dots) but were unsuccessful.
+\end{foreword}
+
+\paragraph{Changes.} We tried to maximize our defence against web shear as much as we could.
+\begin{itemize}[nosep]
+  \item The linearly varying depth now went from $x=35$ to $x=420$\unit{mm}, with a minimum height of $60$ and maximum height of $143$\unit{mm}.
+  \item For the first $155$\unit{mm} from each support, each web is \textbf{laminated}.
+  \item There are now $7$ diaphragms instead of $5$.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % CROSS SECTION HERE
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % NEW FAILURES HERE
+\end{minipage}
+\end{figure} \vspace{-1em}
+
+\paragraph{Failure.} The bridge can now fail to compression (1368\unit{N}), shear (1382\unit{N}), deck buckling between webs (1414\unit{N}), deck tip buckling (1452\unit{N}), and web shear buckling (1633\unit{N}). 
+
+\paragraph{Why not M1?} On paper, M1 seems perfect. It has the highest predicted failure load of any design, and it clearly passes $1$\unit{kN}. The bridge only has higher depth where it is required (the middle), the doubled end webs fix the shear weakness, and all failure modes sit close together, so there isn't much else to improve. However...
+\begin{enumerate}
+    \item \textbf{Everything is close to failing at once.}
+    While this is perfect in theory, in practice we have never built a bridge before. Since there are 5 failure modes very close together, it means that any error affecting \textbf{any} of these failure modes will severely weaken the strength of our bridge. 
+
+    \item \textbf{It relies on plate buckling.}
+    Plate buckling depends on the square of the thickness-to-width ratio. This means that any small mistakes we make will be amplified. Also, the overhangs are tiny, which means small mistakes can be significantly worse (relatively). 
+
+    \item \textbf{It is hard to load correctly.}
+    This design \textbf{laminates} the webs near the supports. It is important that the bridge is loaded for 3 days after it's built. However, it is difficult to simultaneously load the bridge horizontally and vertically. 
+
+    \item \textbf{It will wear faster under repeated loading.}
+    Three of the failure modes for M1 are related to buckling. Intuitively, it is clear that repeated loading (for LC2) will weaken the bridge's strength against buckling much more than any other failure modes. Since we do not know how to calculate the exact weakening factor (\textbf{and} the exact increments aren't given), ideally our design would be far from failing to any buckling modes. 
+\end{enumerate}
+\begin{remark}
+    Clearly, there is a lot more thought that needs to go into choosing bridge than its raw strength. From M1's flaws, we decided to choose a final design that: 
+    \begin{itemize}
+        \item Has significantly higher factors of safety against buckling
+        \item Does not require web lamination
+        \item Ideally fails to tension (bottom), compression (top), or shear (supports)
+    \end{itemize}
+\end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
