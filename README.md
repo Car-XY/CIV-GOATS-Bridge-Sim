@@ -1,5 +1,5 @@
 # CIV-GOATS-Bridge-Sim
-The best, kilo-newton winner (?), bridge simulator.
+The winning team for the UofT first-year engineering science Bridge Design contest.
 
 CIV102 (University of Toronto) bridge project, **Team 809**. This repository contains:
 1. A Python bridge simulator (`algorithm.py`) that predicts the failure load and failure mode of a matboard box-girder bridge under the CIV102 train loading.
