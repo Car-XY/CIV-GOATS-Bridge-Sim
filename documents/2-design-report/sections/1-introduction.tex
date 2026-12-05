@@ -1,13 +1,17 @@
 \section{Introduction}
-Our final bridge, V1S (``Version 1 Stripes''), is a variable-depth matboard box girder that our simulator predicts will fail at 1295\unit{N}. We chose it over M1, our strongest design at 1368\unit{N}, because V1S is less sensitive to construction errors and repeated loading. In testing, V1S carried 990\unit{N} before it failed in \textbf{tension}, a failure mode we had predicted at 3523\unit{N}. This report shows how we arrived at V1S, why we gave up 73\unit{N} of predicted failure load for it, and why our checks missed the failure mode that broke it. \vspace{-1em}
+Our bridge, V1S (``Version 1 Stripes''), is a variable-depth matboard box girder that our simulator predicts will fail at 1295\unit{N}. We chose it because V1S is less sensitive to construction errors and repeated loading compared to other designs, making it a more robust choice. In testing, V1S carried 990\unit{N} before it failed in \textbf{tension}, a failure mode we had predicted at 3523\unit{N}. This report shows how we arrived at V1S, why we gave up 73\unit{N} of predicted failure load for it, and why our checks missed the failure mode that broke it. \vspace{-1em}
 
+<<<<<<< HEAD
 \paragraph{A prediction only counts if we can build it.} Every design decision answered one question: which bridge carries the most load while still being built close to its predicted failure load by a team that has never built a bridge? A three-car train crosses the span in either direction, over repeated passes with weight added after each pass (Load Case 2, LC2; \cref{tab:constraints}; \cite{handout}). Our Python simulator moves the train in 1\unit{mm} steps (\cref{fig:loading}) and checks eight failure modes: tension, compression, shear, glue shear and four plate buckling modes, using the methods from the course notes \cite{notes3}. A design's predicted failure load is the train load times its smallest factor of safety. \vspace{-0.5em}
+=======
+\paragraph{Testing} During demo-day, a three-car train will crosse the span in either direction, over repeated passes with weight added after each pass (Load Case 2, LC2; \cref{tab:constraints}). To mimic this, our Python simulator moves the train in 1\unit{mm} steps (\cref{fig:loading}) and checks eight failure modes: tension, compression, shear, glue shear and four plate buckling modes. A design's predicted failure load is the train load times its smallest factor of safety. One important note behind future design decisions we will make is that, we value a robust design that carries marginally less load versus an aggressive design that has a greater risk of unexpected failure.\vspace{-0.5em}
+>>>>>>> 99604c338c49ee1f85d49280ed4ea7e55b54658a
 
 \noindent
 \begin{minipage}[t]{0.33\linewidth}\centering
     \vspace{0pt}
-    \includegraphics[width=0.95\linewidth,height=0.55\linewidth]{example-image} % LOADING SCHEMATIC HERE
-    \captionof{figure}{The train crosses the span both ways}
+    \includegraphics[width=0.95\linewidth]{../images/Train-on-bridge-sim.png}
+    \captionof{figure}{The 3-car train crossing the bridge}
     \label{fig:loading}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.64\linewidth}\centering
@@ -27,9 +31,9 @@ Our final bridge, V1S (``Version 1 Stripes''), is a variable-depth matboard box 
     \end{tabular}
 \end{minipage} \vspace{-1em}
 
-\paragraph{Each section makes one claim.} The rest of this report makes three claims:
+\paragraph{The rest of this report makes three claims:}
 \begin{enumerate}[nosep]
     \item \textbf{Each iteration fixed the governing failure mode} (\cref{iterations}). Three changes raised the predicted failure load from 248\unit{N} (Design 0) to 1368\unit{N} (M1).
     \item \textbf{V1S trades predicted failure load for robustness} (Final Design). M1 had five failure modes within 265\unit{N} of each other, three of them buckling. V1S gives up 73\unit{N} for higher factors of safety against buckling and no web lamination.
-    \item \textbf{V1S failed where its bottom folds} (Post-Test). Folding likely split the matboard layers, so we propose a plate over every fold, like the one that held at the bottom splice.
+    \item \textbf{V1S failed where its bottom folds} (Post-Test). Folding likely split the matboard layers, so as a post-test solution we propose a plate over every fold, like the one that held at the bottom splice.
 \end{enumerate}
