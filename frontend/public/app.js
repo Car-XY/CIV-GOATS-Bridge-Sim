@@ -1306,6 +1306,12 @@ $("maxVBtn").onclick = () => (result ? setLead(result.worst_v_lead) : flash("Run
 $("showForces").onchange = pushScene;
 $("showTrain").onchange = pushScene;
 $("xray").onchange = pushScene;
+// sun button next to 3D: light ui on/off. only the panels change, the 3d view + charts stay as they are. dark is the default
+$("themeBtn").onclick = () => {
+  const on = document.documentElement.classList.toggle("light");
+  $("themeBtn").setAttribute("aria-pressed", on);
+  $("themeBtn").title = on ? "Dark mode" : "Light mode";
+};
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
 window.addEventListener("resize", () => { layoutBars(); drawCharts(); });
 
