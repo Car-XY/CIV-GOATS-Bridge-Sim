@@ -59,7 +59,7 @@ Here are the \textbf{shear force} and \textbf{bending moment envelopes} that we 
 % two separate images because originally they were split betweeen pages, but our document layout/structure has since been modified. 
 
 \newpage
-\section{Our Design} \label{df}
+\section{Our Design} \vspace{-0.5em} \label{df}
 % ------------------------------------------------------------
 % identical to the section above, but with our design
 % THE ENVELOPES ARE ALREADY IN documents/images/ (good luck finding them), PLEASE DELETE THE ONES THAT SHOW UP IN DOCUMENTS BEFORE COMMITING
@@ -75,6 +75,53 @@ Here are the \textbf{shear force} and \textbf{bending moment envelopes} that we 
 %  -> add red box around failure mode (yourself)
 %  -> label box as failure mode (yourself)
 % ------------------------------------------------------------
+
+Here are our hand calculations to determine the \textbf{FoS against failure} and
+\textbf{failure mode} for our final design under Load Case 2.
+\vspace{-0.5em}
+\enlargethispage{3cm} % same trick as Design 0: lets this page run a bit longer so the image fits under the heading
+\begin{center}
+    \includegraphics[width=\linewidth, height=0.9\textheight, keepaspectratio]{../images/handwritten-2a-FINAL.png}
+\end{center}
+\newpage % page 2 of the hand calcs goes on its own page
+\begin{center}
+    \includegraphics[width=\linewidth, height=0.9\textheight, keepaspectratio]{../images/handwritten-2b-FINAL.png}
+\end{center}
+\newpage
+\paragraph{Summary.} As shown above, the weakest failure modes for \textbf{our design} are \answerbox{\textbf{Compression}}$\,$ and \answerbox{\textbf{Wall Shear}}$\,$, with FoS of $2.90$ and $2.87$ respectively. Since these are within $1\%$ of each other, we treat both as critical. Here is a typeset version of the table from above.
+\begin{center}
+\begin{tabular}{clccc}
+\toprule
+Case & Failure mode & Applied (MPa) & Crit (MPa) & FOS \\
+\midrule
+1 & Tension (bottom) & 3.67 & 30.0 & 8.17 \\
+\rowcolor{ThmBlue!12} % both weakest rows are highlighted
+2 & Compression (top) & 2.07 & 6.00 & \textbf{2.90} \\
+\rowcolor{ThmBlue!12}
+3 & Wall shear & 1.390 & 4.00 & \textbf{2.87} \\
+4 & Glue shear & 0.124 & 2.00 & 16.2 \\
+5 & Flange buckling (between webs) & 2.07 & 22.5 & 10.9 \\
+6 & Flange tip buckling & 2.07 & 22.1 & 10.7 \\
+7 & Web flexural buckling & 1.96 & 15.6 & 7.94 \\
+8 & Web shear buckling & 1.390 & 5.67 & 4.07 \\
+\bottomrule
+\end{tabular}
+\end{center} \vspace{2em}
+
+This closely matches our code output for \textbf{our design}, which gives FoS of $2.864$ (compression) and $2.873$ (wall shear). The small difference is because the code checks every position along the bridge, while our hand calculations use the section at the maximum moment.
+\begin{center}
+    \includegraphics[width=\linewidth]{../images/codeoutput-2.png}
+\end{center}
+
+\newpage % so this text appears on the same page as the envelopes
+Here are the \textbf{shear force} and \textbf{bending moment envelopes} that we used to determine the train position at which to perform these hand calculations.
+\begin{center}
+    \makebox[\linewidth][c]{\includegraphics[width=\dimexpr\linewidth+2\btCodeGrow\relax]{../images/plots2a.png}}
+\end{center}
+\begin{center}
+    \makebox[\linewidth][c]{\includegraphics[width=\dimexpr\linewidth+2\btCodeGrow\relax]{../images/plots2b.png}}
+\end{center}
+% plots2a/plots2b are the top (shear) and bottom (moment) halves of v1s_LC2.png
 
 \newpage
 \section{Our Scripts}

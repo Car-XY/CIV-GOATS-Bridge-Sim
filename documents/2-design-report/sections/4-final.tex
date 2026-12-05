@@ -1,7 +1,38 @@
 \newpage
 \section{Final Design}
 
-As shown in \nameref{iterations}, the final design we settled on is known as V1S (``Version 1 Stripes''). However, this design is actually identical to V1 (``Version 1''), with the only difference being in how the deck is laminated. Similarly to M1, this was not meant to be the final design, but we ran out of time to continue iterating. 
+As shown in \nameref{iterations}, the final design we settled on is known as V1S (``Version 1 Stripes''). However, this design is actually identical to V1 (``Version 1''), with the only difference being in how the deck is laminated. Similarly to M1, this was not meant to be the final design, but we ran out of time to continue iterating.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{From V1 to V1S} \label{v1s-from-v1} \vspace{-0.5em}
+\paragraph{Glue budget.} V1 laminated the two top deck layers together over their entire 104\unit{mm} width, which would have used far more glue than we were allowed. V1S instead glues them in four 15\unit{mm} stripes along the laminated length of the deck ($x=80$ to $1120$\unit{mm}, or 1040\unit{mm}):
+\[
+    A_\text{V1} = 104 \times 1040 = 108\,160\unit{mm}^2,
+    \qquad
+    A_\text{V1S} = 4 \times 15 \times 1040 = 62\,400\unit{mm}^2,
+\]
+which saves about $42\%$ of the glue. \vspace{-1.5em}
+
+\paragraph{Glue shear.} Narrowing the glued width from 104\unit{mm} to 60\unit{mm} raises the shear stress in the glue ($\tau = VQ/Ib$) by a factor of about $104/60 \approx 1.7$. This change is insignificant: even with stripes, the glue's factor of safety against its 2\unit{MPa} strength is still about 90 (down from about 155). Glue is nowhere near the limiting factor of the bridge's failure load. \vspace{-1.5em}
+
+\vspace{0.5em}
+\noindent
+\begin{minipage}[t]{0.5\linewidth}
+    \vspace{0pt}
+    \paragraph{Stripe placement.} Two stripes bond the middle of the deck between the webs, and one stripe bonds each side flange (overhang). This keeps both deck layers acting together wherever they could buckle, protecting against plate buckling between the webs and at the deck tips.
+
+    \vspace{0.75em}
+    To place the stripes accurately, we masked off the deck with masking tape before applying glue, then peeled the tape off (\cref{fig:stripes}).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\centering
+    \vspace{0pt}
+    \includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{../images/build-glue-stripes.jpg}
+    \setcapindent{0pt}\setcaptionalignment{c}
+    \captionof{figure}{Masking tape marking out the glue stripes on the deck layers}
+    \label{fig:stripes}
+\end{minipage}
+\vspace{0.5em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection[Design V1S]{Design V1S$\quad$\scalebox{0.8}{[1295\unit{N}]}} \vspace{-1em}
@@ -19,13 +50,20 @@ The \textbf{deck} is made up of four distinct pieces, laminated from $x=80$ to $
 
 The \textbf{webs} are made up of four identical pieces, with two splices located at the centre of the bridge ($x=600$\unit{mm}). The webs are 61.5\unit{mm} apart. 
 
-The \textbf{bottom} is made up of two pieces, with a splice just below the top ($x=974$\unit{mm}).
+The \textbf{bottom} is made up of two pieces, with a splice just below the deck splice ($x=974$\unit{mm}).
 
 There are 13 \textbf{diaphragms} in total, 100\unit{mm} apart near the supports and 150\unit{mm} apart near the middle. 
 
 There are also 5 \textbf{plates}. 1 at each web splice, 1 under each deck splice, and 1 under the bottom splice. We could not account for splices in our simulator, so these were our attempt at fortifying them. \vspace{-1.5em}
 
-\paragraph{Predicted failure.} The theoretical failure mode for this bridge is \textbf{compression} (1295\unit{N}, at $x=871$\unit{mm}). However, \textbf{shear} (1298\unit{N}, at a support) is only 3\unit{N} behind, yet much more susceptible to damage from repeated loading (through cracking). 
+\paragraph{Predicted failure.} The theoretical failure mode for this bridge is \textbf{compression} (1295\unit{N}, at $x=871$\unit{mm}). However, \textbf{shear} (1298\unit{N}, at a support) is only 3\unit{N} behind, yet much more susceptible to damage from repeated loading (through cracking). \cref{fig:v1s-fail} shows both: the compression capacity comes closest to the bending moment envelope at $x=871$\unit{mm}, and the matboard shear capacity comes almost as close to the shear force envelope at the supports.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../images/v1s_LC2-annotated.png}
+\caption{Shear force and bending moment envelopes of V1S under the LC2 base train (black) against each capacity (red, blue). The two governing checks are outlined}
+\label{fig:v1s-fail}
+\end{figure}
 
 \begin{remark}
     View the simulator on \href{https://github.com/Car-XY/CIV-GOATS-Bridge-Sim}{GitHub}!
@@ -47,7 +85,7 @@ There are also 5 \textbf{plates}. 1 at each web splice, 1 under each deck splice
 \end{minipage}\hfill
 \begin{minipage}[t]{0.5\linewidth}
     \vspace{0pt}
-    Observe that we labelled all of our pieces in \cref{cutlayout}. This allowed us to keep track of pieces more easily (considering we had 13 diaphragms), and also write clear building instructions without the use of diagrams. \vspace{0.5em}
+    Observe that we labelled all of our pieces in \cref{ahad}. This allowed us to keep track of pieces more easily (considering we had 13 diaphragms), and also write clear building instructions without the use of diagrams. \vspace{0.5em}
 
     We also used a coordinate system to prevent uncertainties from adding up during the planning process. 
 \end{minipage}
@@ -61,7 +99,7 @@ There are also 5 \textbf{plates}. 1 at each web splice, 1 under each deck splice
 \subsection{Key Design Decisions} \vspace{-0.5em}
 \paragraph{Decisions.} The ``previous design,'' M1, was weak to buckling at the deck tips, buckling between webs, and shear buckling. These decisions were made to make V1S more resilient against those failure modes, at a slight cost of overall strength. \vspace{-0.5em}
 \begin{itemize}
-  \item We made the haunch (variation in height) much larger at the supports. This increased $I$, which increased the factor of safety against deck buckling. 
+  \item We made the bridge much deeper at the supports than M1 (60\unit{mm} $\to$ 100\unit{mm}). This increased $I$, which increased the factor of safety against deck buckling. 
   \item However, the increased height near the supports made it weaker to shear. Deciding not to laminate the webs also made it easier for the supports to shear. We fixed this by placing more closely-packed diaphragms (100\unit{mm}) apart.
   \item We found that the extra deck layer was not as useful near the supports, so the extra (laminated) layer was 220\unit{mm} shorter than the deck to save matboard.
 \end{itemize}

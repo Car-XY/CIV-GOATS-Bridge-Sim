@@ -32,7 +32,7 @@ There are lots of design decisions we had to make, leading to some failed experi
 \label{fig:design-path}
 \end{figure}
 
-In this section we will only discuss \textbf{Design 1}, \textbf{Design 1b}, \textbf{Design 2}, and \textbf{Desgin M1}, as the rest are all fallbacks of our final design. 
+In this section we will only discuss \textbf{Design 1}, \textbf{Design 1b}, \textbf{Design 2}, \textbf{Design M1}, and \textbf{Design V1}, as the rest are all fallbacks of our final design. 
 
 \subsection[Design 0]{Design 0$\quad$\scalebox{0.8}{[248\unit{N}]}} 
 \paragraph{Failure.} Design 0 failed due to buckling between webs ($248$\unit{N}) with compression ($417$\unit{N}) close behind. 
@@ -44,9 +44,14 @@ In this section we will only discuss \textbf{Design 1}, \textbf{Design 1b}, \tex
 \paragraph{Changes.}
 \begin{itemize}[nosep]
   \item Webs moved closer, from $80$ to $64$\unit{mm}. This raises $\sigma_{\text{cr}}$ by around $1.5\times$
-  \item Second deck layer along the full length. This raises deck buckling by around $4\times$ 
+  \item Second deck layer along the full length. This raises deck buckling by around $4\times$
   \item Depth increased from $76$ to $100$\unit{mm}. This raises $I$ to defend against compression.
 \end{itemize}
+Both buckling numbers come from the critical stress for the deck between the webs,
+\[
+    \sigma_{\text{cr}} = \frac{4\pi^2 E}{12(1-\nu^2)}\left(\frac{t}{b}\right)^2,
+\]
+where $t$ is the deck thickness and $b$ is the distance between the webs. Narrowing $b$ from 80 to 64\unit{mm} gives $(80/64)^2 \approx 1.56$, and doubling $t$ gives $2^2 = 4$.
 
 \begin{figure}[!htbp]
 \centering
@@ -59,7 +64,7 @@ In this section we will only discuss \textbf{Design 1}, \textbf{Design 1b}, \tex
 \caption{Cross section and failure modes for Design 1}
 \end{figure} \vspace{-1em}
 
-\paragraph{Failure.} Compression at midspan now fails at (902\unit{N}), with shear
+\paragraph{Failure.} Compression at midspan now fails at 902\unit{N}, with shear
 buckling at the supports close behind (1021\unit{N}). It seems like we need even more depth to prevent compression. \vspace{-1em}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -109,35 +114,49 @@ buckling at the supports close behind (1021\unit{N}). It seems like we need even
 \begin{itemize}[nosep]
   \item The bridge now has \textbf{variable depth}. The bottom slopes down from $x=250$ to $x=440$\unit{mm}, giving us a minimum height of $100$ and maximum height of $135$\unit{mm}.
 \end{itemize}
+\paragraph{Why a haunch?} Design 1b showed that taller webs hurt. The shear buckling capacity of a web depends on its height $h$ as $\tau_{\text{cr}} \propto (t/h)^2$, so making the webs taller everywhere made them buckle earlier. However, shear peaks at the supports while moment peaks at midspan. Hence, we only need the extra depth (for $I$) in the middle, and can keep the webs short (for $\tau_{\text{cr}}$) near the supports. This is the whole reason for the haunch.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.6\textwidth]{example-image} % SIDE VIEW HERE
-\caption{Side view of Design 2}
+\begin{minipage}[c]{0.3\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % SIDE VIEW HERE
+\end{minipage}\hfill
+\begin{minipage}[c]{0.7\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{../images/d2-failures.png} % FAILURES
+\end{minipage}
+\caption{Side view and failure modes of Design 2}
+\label{fig:d2-failures}
 \end{figure} \vspace{-0.5em}
 
-\paragraph{Failure.} The bridge no longer fails to compression (1270\unit{mm}), but now fails to web shear buckling near the supports (1021\unit{mm}). 
+\paragraph{Failure.} The bridge no longer fails to compression (1270\unit{N}), but now fails to web shear buckling near the supports (1021\unit{N}). 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection[Design M1]{Design M1 | ``Maximum 1''$\quad$\scalebox{0.8}{[1368\unit{N}, REJECTED]}} \vspace{-1em}
 \textit{Design 0 $\to$ Design 1 $\to$ Design 2 $\to$ M1} \vspace{0.5em}
 
 \begin{foreword}
-    This is actually our strongest design, hence it's name! We tried to find more (M2, M3\dots) but were unsuccessful.
+    This is actually our strongest design, hence its name! We tried to find more (M2, M3\dots) but were unsuccessful.
 \end{foreword} \vspace{-0.5em}
 
 \paragraph{Changes.} We tried to maximize our defence against web shear as much as we could.
 \begin{itemize}[nosep]
-  \item The linearly varying depth now went from $x=35$ to $x=420$\unit{mm}, with a minimum height of $60$ and maximum height of $143$\unit{mm}.
-  \item For the first $155$\unit{mm} from each support, each web is \textbf{laminated}.
+  \item The linearly varying depth now went from $x=35$ to $x=420$\unit{mm}, with a minimum height of $60$ and maximum height of $143$\unit{mm}. The shallow $60$\unit{mm} ends come from the shear buckling formula: shorter webs mean a smaller $h$, which raises $\tau_{\text{cr}} \propto (t/h)^2$.
+  \item For the first $155$\unit{mm} from each support, each web is \textbf{laminated}. Doubling the web thickness doubles $b$ in $\tau = VQ/Ib$, which roughly halves the shear stress.
   \item There are now $7$ diaphragms instead of $5$.
 \end{itemize}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.6\textwidth]{example-image} % SIDE VIEW HERE
-\caption{Side view of Design M1}
+\begin{minipage}[c]{0.3\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % SIDE VIEW HERE
+\end{minipage}\hfill
+\begin{minipage}[c]{0.7\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{../images/m1-failures.png} % FAILURES
+\end{minipage}
+\caption{Side view and failure modes of Design M1. Five failure modes (highlighted) sit within 265\unit{N} of each other}
+\label{fig:m1-failures}
 \end{figure} \vspace{-1em}
 
 \paragraph{Failure.} The bridge can now fail to compression (1368\unit{N}), shear (1382\unit{N}), deck buckling between webs (1414\unit{N}), deck tip buckling (1452\unit{N}), and web shear buckling (1633\unit{N}). 
@@ -164,4 +183,22 @@ buckling at the supports close behind (1021\unit{N}). It seems like we need even
         \item Ideally fails to tension (bottom), compression (top), or shear (supports)
     \end{itemize}
 \end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection[Design V1]{Design V1 | ``Version 1''$\quad$\scalebox{0.8}{[1295\unit{N}]}} \vspace{-1em}
+\textit{Design 0 $\to$ Design 1 $\to$ Design 2 $\to$ V1} \vspace{-1em}
+
+\paragraph{Changes.} Instead of M1's approach, we went back to Design 2 and fixed its shear buckling at the ends without laminating the webs.
+\begin{itemize}[nosep]
+  \item \textbf{Diaphragms} are now $100$\unit{mm} apart near the supports, instead of $400$\unit{mm}. The shear buckling capacity of a web is
+  \[
+      \tau_{\text{cr}} = \frac{5\pi^2 E}{12(1-\nu^2)}\left[\left(\frac{t}{h}\right)^2 + \left(\frac{t}{a}\right)^2\right],
+  \]
+  where $a$ is the diaphragm spacing. At the ends ($h \approx 97.5$\unit{mm}), cutting $a$ from 400 to 100\unit{mm} raises the bracket from $1.80\times10^{-4}$ to $3.31\times10^{-4}$, which is about $1.8\times$ the shear buckling capacity.
+  \item The \textbf{extra deck layer} is now only in the middle ($x = 80$ to $1120$\unit{mm}). Compression only governs where the moment is large, so the extra layer is not needed near the supports, and this saves matboard.
+  \item The \textbf{glue tabs} are $8$\unit{mm} wide. A wider tab increases the glued width $b$ in $\tau = VQ/Ib$, which lowers the glue shear stress.
+\end{itemize}
+
+\paragraph{Failure.} V1 fails to compression (1295\unit{N}), with shear at the supports only 3\unit{N} behind (1298\unit{N}). This design was then changed slightly to become our final design, V1S (see \nameref{v1s-from-v1}).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

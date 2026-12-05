@@ -1,3 +1,13 @@
+% reference list (shows up as "References" in the table of contents)
+\newpage
+\KOMAoptions{bibliography=totoc}
+\begin{thebibliography}{9}
+\bibitem{handout}
+    University of Toronto, CIV102: Structures and Materials, \textit{Bridge Design Project Handout}, 2026. [Online]. Available: \url{https://q.utoronto.ca/courses/467879/files/46366831?module_item_id=8315176}
+\bibitem{notes3}
+    University of Toronto, CIV102: Structures and Materials, \textit{Course Notes, Part 3}, 2026. [Online]. Available: \url{https://q.utoronto.ca/courses/467879/files/44630971?module_item_id=8190672}
+\end{thebibliography}
+
 \appendix
 \renewcommand*{\addsectiontocentry}[2]{\addtocentrydefault{section}{}{#2}}
 \renewcommand*{\sectionformat}{}
@@ -49,8 +59,27 @@
 \end{enumerate}
 
 \begin{note}
-    So earlier we had to slightly modify the positions of our fold lines because of a poor job. Well, here it comes back to haunt us again. Some of the fold lines near the slope were simply too small ($<2$\unit{mm}) for us to use. We solved this by cutting off those glue tabs, and making a `makeshift gluetab' by bending scrap pieces of matboard into an L-shape
+    So earlier we had to slightly modify the positions of our fold lines because of a poor job. Well, here it comes back to haunt us again. Some of the fold lines near the slope were simply too small ($<2$\unit{mm}) for us to use. We solved this by cutting off those glue tabs, and making a `makeshift gluetab' by bending scrap pieces of matboard into an L-shape (\cref{fig:ltab})
 \end{note}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.31\linewidth}\centering
+    \includegraphics[width=\linewidth]{../images/build-webs.jpg}
+    \captionof{figure}{Both webs after step 8, each joined from a white and a purple half}
+    \label{fig:webs}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering
+    \includegraphics[width=\linewidth]{../images/build-web-splice.jpg}
+    \captionof{figure}{Filling splice gap with matboard strips}
+    \label{fig:websplice}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering
+    \includegraphics[width=\linewidth]{../images/build-l-tab.jpg}
+    \captionof{figure}{A makeshift L-shaped glue tab made from scrap matboard}
+    \label{fig:ltab}
+\end{minipage}
+\end{figure}
 
 \begin{enumerate}[start=10]
     \item Mark the support lines and diaphragm positions, \textbf{LABELLING} each  with its corresponding diaphragm name (G1, G2, $\dots$). These should be drawn perpendicular to the REF
@@ -62,6 +91,20 @@
     \item Now we are onto the deck. \textbf{ENSURE BOTH SPLICE JOINTS ARE TIGHT. PERFORM THE LIGHT TEST}. Then, use masking tape to tape the deck together. \textbf{Make sure it still passes the paper test}. Use masking tape to create four glue strips on the deck and extra layer. Glue, then peel the tape. \textbf{Use the parchment paper as a slip sheet to fit the deck together correctly}. Once you do this, glue the two remaining plates \textbf{BELOW} their respective splices. 
     \item Glue the deck onto the box
 \end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.31\linewidth}\centering
+    \includegraphics[width=\linewidth]{../images/build-glue-tab-fold.jpg}
+    \captionof{figure}{Folding a glue tab against a ruler (step 11)}
+    \label{fig:gluetab}
+\end{minipage}\hspace{0.04\linewidth}
+\begin{minipage}[t]{0.31\linewidth}\centering
+    \includegraphics[width=\linewidth]{../images/build-diaphragms.jpg}
+    \captionof{figure}{Gluing the diaphragms in place (step 12)}
+    \label{fig:diaphragms}
+\end{minipage}
+\end{figure}
 
 \begin{remark} 
     Surprisingly, step 17 was the one we messed up atrociously on. Sleep deprivation!
