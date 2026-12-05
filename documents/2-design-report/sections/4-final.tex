@@ -1,2 +1,139 @@
 \newpage
 \section{Final Design}
+
+As shown in \nameref{iterations}, the final design we settled on is known as V1S (``Version 1 Stripes''). However, this design is actually identical to V1 (``Version 1''), with the only difference being in how the deck is laminated. Similarly to M1, this was not meant to be the final design, but we ran out of time to continue iterating. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection[Design V1S]{Design V1S$\quad$\scalebox{0.8}{[1295\unit{N}]}} \vspace{-1em}
+\textit{Design 0 $\to$ Design 1 $\to$ Design 2 $\to$ V1 $\to$ V1S}
+
+\begin{note}
+    Throughout the rest of this report, $x=0$ and $x=1200$\unit{mm} refer to the two endpoints of the bridge's span. Similarly, the bridge's length is from $x=-30$ to $x=1230$\unit{mm}.
+\end{note} \vspace{-1em}
+
+\paragraph{Overview.} This bridge has a span of 1200\unit{mm} and total length of 1260\unit{mm}. Similarly to M1, it has variable depth throughout its length. However, it is much less varied than M1 with a minimum height of 100\unit{mm} at the supports and maximum height of 135\unit{mm} at the middle. \vspace{-1.5em}
+
+\paragraph{Components.} The bridge consists of a deck, webs, bottom, diaphragms, and plates. 
+
+The \textbf{deck} is made up of four distinct pieces, laminated from $x=80$ to $x=1120$\unit{mm} and glued in four 15\unit{mm} stripes. The splice in the main deck layer ($x=980$\unit{mm}) is located opposite to the splice in the extra deck layer ($x=520$\unit{mm}). 
+
+The \textbf{webs} are made up of four identical pieces, with two splices located at the centre of the bridge ($x=600$\unit{mm}). The webs are 61.5\unit{mm} apart. 
+
+The \textbf{bottom} is made up of two pieces, with a splice just below the top ($x=974$\unit{mm}).
+
+There are 13 \textbf{diaphragms} in total, 100\unit{mm} apart near the supports and 150\unit{mm} apart near the middle. 
+
+There are also 5 \textbf{plates}. 1 at each web splice, 1 under each deck splice, and 1 under the bottom splice. We could not account for splices in our simulator, so these were our attempt at fortifying them. \vspace{-1.5em}
+
+\paragraph{Predicted failure.} The theoretical failure mode for this bridge is \textbf{compression} (1295\unit{N}, at $x=871$\unit{mm}). However, \textbf{shear} (1298\unit{N}, at a support) is only 3\unit{N} behind, yet much more susceptible to damage from repeated loading (through cracking). 
+
+\begin{remark}
+    Full simulator analysis for our final design can be found in \nameref{app:b}.
+\end{remark}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.34\linewidth,keepaspectratio]{example-image} % BRIDGE SIDE VIEW
+\caption{Side view of V1S}
+\label{v1sside}
+\end{figure} 
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}\centering
+    \vspace{0pt}
+    \includegraphics[width=0.9\linewidth]{example-image} % CUTTING LAYOUT
+    \captionof{figure}{Matboard cutting layout}
+    \label{cutlayout}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+    \vspace{0pt}
+    Observe that we labelled all of our pieces in \cref{cutlayout}. This allowed us to keep track of pieces more easily (considering we had 13 diaphragms), and also write clear building instructions without the use of diagrams. \vspace{0.5em}
+
+    We also used a coordinate system to prevent uncertainties from adding up during the planning process. 
+\end{minipage}
+
+\begin{note}
+    Our build instructions can be found in \nameref{app:a}.
+\end{note} \vspace{-1em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Key Design Decisions} \vspace{-0.5em}
+\paragraph{Decisions.} The ``previous design,'' M1, was weak to buckling at the deck tips, buckling between webs, and shear buckling. These decisions were made to make V1S more resilient against those failure modes, at a slight cost of overall strength. \vspace{-0.5em}
+\begin{itemize}
+  \item We made the haunch (variation in height) much larger at the supports. This increased $I$, which increased the factor of safety against deck buckling. 
+  \item However, the increased height near the supports made it weaker to shear. Deciding not to laminate the webs also made it easier for the supports to shear. We fixed this by placing more closely-packed diaphragms (100\unit{mm}) apart.
+  \item We found that the extra deck layer was not as useful near the supports, so the extra (laminated) layer was 220\unit{mm} shorter than the deck to save matboard.
+\end{itemize}
+
+\paragraph{Splices.} We did not learn how to deal with or model splices in CIV102. Hence, we had to make some assumptions of our own. \vspace{-0.5em}
+
+In total there were 5 splices we had to deal with. 1 for each web, 1 for the deck, 1 for the extra (laminated) layer, and 1 for the bottom. From our simulation, we saw that our bridge was predicted to fail near one of the sloped-bottom sections (compression) or near one of the supports (shear). Hence, we tried to keep our splices away from those places. 
+
+To deal with the splices, we made two tests to use when building. At all splices, we wanted to ensure that the pieces were completely butted together, as this would allow the bridge to model our predicted values the best. 
+\begin{itemize}
+    \item \textbf{Light test.} This test involves shining a light through the back of the pieces when butted together. If you can see light through the gap at any point, the two pieces fail the check and need to be sanded. 
+    \item \textbf{Paper test.} This test is to be performed \textbf{after} a splice has been glued into place. If a piece of regular printer paper can fit inside of the splice, it fails the test. We solved this by putting a small amount of glue inside the hole, and stuffing it with scrap matboard. 
+\end{itemize}
+
+The positioning of the splices is also important. \cref{v1sside} shows all splice locations on our bridge. We kept the web splices in the middle as this made standardizing the web piece shapes easier. We then moved the deck splice to opposite ends of the bridge, and the bottom splice directly under the deck splice (so that both the bottom and top splice could be ``doubly reinforced'' by their plates). 
+
+Finally, we glued a plate onto each splice to hold them together when experiencing tension. These are the pieces denoted with a `P' in \cref{cutlayout}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % FINISHED BRIDGE
+    \caption{Finished bridge}
+    \label{donebr}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % FINISHED BRIDGE AFTER CHANGES
+    \caption{Loading the bridge}
+    \label{loadedbr}
+\end{minipage}
+\end{figure}
+
+\paragraph{Post-construction. } You might have noticed that \cref{loadedbr} looks a bit different than \cref{donebr}, other than the loading, of course. When auditing our final bridge, many of our own checks failed. However, we did not have enough knowledge to fully deal with all of them. Hence, we had to improvise some fixes using our engineering judgement. 
+
+\begin{center}
+\begin{tabular}{p{0.35\linewidth} p{0.55\linewidth}}
+\toprule
+\textbf{Failed check} & \textbf{Solution} \\
+\midrule
+The bridge was \textbf{not} flat & We added support shims to balance it. \\
+An overhang was $\mathbf{4\times}$ longer than its opposing side & We added an extra layer to the longer side. \\
+The deck was displaced lengthwise by 5\unit{mm} & We trimmed one end, and butted a small scrap strip to another. We then added a support below the added scrap strip. \\
+\bottomrule
+\end{tabular}
+\end{center} 
+
+Not all post-construction changes were direct fixes to problems we saw. We also realized that repeated passing near the splices and supports could compromise the bridge. So, we used some scrap matboard to reinforce various locations along the bridge.
+
+\begin{center}
+\begin{tabular}{p{0.35\linewidth} p{0.55\linewidth}}
+\toprule
+\textbf{Reinforcement} & \textbf{Why} \\
+\midrule
+Plate near the support & This is where the bridge is weakest to shear. \\
+Plates under the overhangs near the laminated splice & Splice will likely get significantly weaker by repeated passes as it's quite literally a hole.. \\
+Plates under the deck splice & $\dots$ (see above) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % SIDE SHEAR PLATE THING
+    \caption{A plate near the support}
+    \label{donebr}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}\centering
+    \includegraphics[width=0.9\textwidth]{example-image} % SUPPORT SHIMS
+    \caption{A support shim}
+    \label{loadedbr}
+\end{minipage}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
