@@ -67,3 +67,58 @@
 \AddToHook{env/minted/begin}{\RenewDocumentCommand{\textcolor}{o m m}{%
   \ifcsname btOL:#2\endcsname\edef\btOLc{\csname btOL:#2\endcsname}\btOrigTextcolor[RGB]{\btOLc}{#3}%
   \else\IfValueTF{#1}{\btOrigTextcolor[#1]{#2}{#3}}{\btOrigTextcolor{#2}{#3}}\fi}}
+% ---------------------------------------------------------------------------
+% construction photo collage
+%   \begin{photorow}{S}{n} ... \end{photorow}: one row of n photos whose
+%     width/height ratios add up to S (portrait 0.75, landscape 1.3333).
+%     The row height is set so the row fills the line. Separate items with \hfill.
+%   \bphoto{ratio}{file}{timestamp}{tag}{caption}{label}
+%   \photoTBA{ratio}{what belongs here}{timestamp}{tag}{caption}{label}
+%     same arguments, so swap \photoTBA -> \bphoto and the 2nd arg -> file name
+% ---------------------------------------------------------------------------
+\newlength{\photoh}
+\newlength{\photogap}\setlength{\photogap}{0.16in}
+\NewDocumentEnvironment{photorow}{m m}{%
+  \par\smallskip\noindent
+  \pgfmathsetlength{\photoh}{(\linewidth-(#2-1)*\photogap)/#1}%
+  \ignorespaces}{\par\medskip}
+\newcommand{\phototag}[1]{%
+  node[anchor=north west, fill=ThmBlue, text=white, font=\sffamily\bfseries\scriptsize,
+       rounded corners=1.5pt, inner sep=2.5pt]
+  at ([shift={(3pt,-3pt)}]img.north west) {#1}}
+\newcommand{\photostamp}[1]{%
+  node[anchor=south west, fill=black, fill opacity=0.55, text opacity=1, text=white,
+       font=\sffamily\scriptsize, rounded corners=1.5pt, inner sep=2pt]
+  at ([shift={(3pt,3pt)}]img.south west) {#1}}
+\newcommand{\photocaption}[2]{%
+  \setcapindent{0pt}\setcaptionalignment{l}\KOMAoption{captions}{nooneline}\footnotesize
+  \captionof{figure}{#1}\label{#2}}
+\NewDocumentCommand{\bphoto}{m m m m m m}{%
+  \begin{minipage}[t]{#1\photoh}\vspace{0pt}\centering
+    \begin{tikzpicture}
+      \node[inner sep=0pt, anchor=south west] (img) at (0,0)
+        {\includegraphics[width=#1\photoh, height=\photoh]{../images/#2}};
+      \path \photostamp{#3} \phototag{#4};
+    \end{tikzpicture}\par\vspace{-0.4em}
+    \photocaption{#5}{#6}
+  \end{minipage}}
+\NewDocumentCommand{\photoTBA}{m m m m m m}{%
+  \begin{minipage}[t]{#1\photoh}\vspace{0pt}\centering
+    \begin{tikzpicture}
+      \node[inner sep=0pt, anchor=south west, minimum width=#1\photoh-0.8pt, minimum height=\photoh-0.8pt,
+            draw=ThmBlue!55, dashed, line width=0.8pt, fill=ThmBlue!4, rounded corners=2pt] (img) at (0.4pt,0.4pt) {};
+      \node[text width=#1\photoh-14pt, align=center, font=\sffamily\footnotesize, text=HeadSlate] at (img.center)
+        {{\color{ThmBlue}\bfseries PHOTO TO ADD}\\[3pt]#2};
+      \path \photostamp{#3} \phototag{#4};
+    \end{tikzpicture}\par\vspace{-0.4em}
+    \photocaption{#5}{#6}
+  \end{minipage}}
+% date / time / place line under each session heading
+\newcommand{\sessioninfo}[4]{%
+  \noindent{\sansheading\color{ThmBlue}Date}\enskip #1\quad$\star$\quad
+  {\sansheading\color{ThmBlue}Time}\enskip #2\quad$\star$\quad
+  {\sansheading\color{ThmBlue}Where}\enskip #3\quad$\star$\quad
+  {\sansheading\color{ThmBlue}Who}\enskip #4\par\smallskip}
+% the story of what went wrong
+\newkeytheorem{mistake}[style=thmorangebox, name=Mistake]
+\newkeytheorem{fix}[style=thmgreenbox, name=Fix, numbered=no]

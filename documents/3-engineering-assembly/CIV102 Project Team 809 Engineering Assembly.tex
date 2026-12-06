@@ -12,18 +12,151 @@
 
 \section{Engineering Drawings}
 \subsection{2D Drawings}
+Our 2D drawings are a side view (\cref{fig:2d-side}) and a cross section (\cref{fig:2d-xs}). All dimensions are in mm. In the side view, positions along the bridge are measured from its left end, so the supports sit at 30 and 1230.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../images/drawing-side-view.png}
+\caption{Side view: 100 deep at the supports and 135 deep from 470 to 790, with the slopes in between. The dashed lines are the diaphragms, 100 apart near the supports and 150 apart near the middle}
+\label{fig:2d-side}
+\end{figure}
+
+\noindent
+\begin{minipage}[c]{0.52\linewidth}\centering
+    \includegraphics[width=\linewidth]{../images/drawing-cross-section.png}
+    \setcapindent{0pt}
+    \captionof{figure}{Cross section at a support}
+    \label{fig:2d-xs}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+    The deck is 104 wide and two layers thick (2.54), on top of a box 64 wide and 100 deep at the supports. Every piece of matboard is 1.27 thick, and the glue tabs under the deck are 5 wide.
+\end{minipage}
+\par\medskip
 
 \subsection{3D Drawing}
+Here is a basic 3D rendering of our bridge (\cref{fig:3d}).
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../images/bridge-3d-render.png}
+\caption{Basic 3D rendering of our bridge on its supports, with the diaphragms outlined in blue}
+\label{fig:3d}
+\end{figure}
+
+\newpage
 \section{Construction Process}
-
-
 
 % This section consists of timestamped, non-blurry photo evidence of work.
 % Each photo has a caption or label to communicate what is happening.
 % We MUST include a picture showing all the precautions we took to keep our building space clean.
 % We MUST include a picture showing what your building space looked like when we finished a construction session. Include photos for all such sessions.
 % Have a subsection for each construction session.
+
+% HOW TO FILL IN THE PLACEHOLDERS
+%   timestamps: replace [DATE, TIME] in the 3rd argument of each \bphoto / \photoTBA
+%   missing photos: change \photoTBA to \bphoto and put the file name in the 2nd argument
+%   (keep it portrait 3:4 if the ratio is 0.75, landscape 4:3 if it is 1.3333)
+
+We built the bridge over two sessions, following the build guide in Appendix A of our design report. Each photo is labelled with the step of the build guide it shows (\textbf{Step}~$n$), or, for the fixes sheet we wrote between the two sessions, with its fix number (\textbf{F}$n$). The timestamp of each photo is in its bottom-left corner. Not everything went to plan, so we have also marked where we messed up and how we recovered.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Session 1: Drawing, Cutting and Auditing}
+\sessioninfo{[DATE]}{[START]--[END]}{[LOCATION]}{[NAMES]}
+
+Session 1 covered steps 1 to 6: marking the origin, drawing the whole cutting plan in pencil, checking the drawing, labelling every piece, cutting everything out, and auditing every piece. Before anything was cut, we set up the workspace to keep it clean (\cref{fig:s1-before}). Note that all steps tags from the photos can be found in Appendix A of our design report.
+
+\begin{photorow}{2.8333}{3}
+  \photoTBA{1.3333}{The workspace \textbf{before} Session 1, showing every precaution we took to keep it clean (table covering, cutting mat, tools laid out, a bag for offcuts, gloves)}{[DATE, TIME]}{Before}{Our workspace before Session 1, with the precautions we took to keep it clean}{fig:s1-before}\hfill
+  \bphoto{0.75}{con-s1-cutting-plan.jpg}{[DATE, TIME]}{Step 2}{The whole cutting plan drawn in pencil, every point measured from the origin}{fig:s1-plan}\hfill
+  \bphoto{0.75}{con-s1-cutting.jpg}{[DATE, TIME]}{Steps 4--5}{Cutting out the labelled pieces with a sharp blade against the steel ruler}{fig:s1-cut}
+\end{photorow}
+
+A person who did not draw the plan checked every piece on it before any cut (step 3), and we passed first try. Cutting went just as smoothly, and by the end of the session every piece was out (\cref{fig:s1-pieces}) and sorted into stacks for the audit (\cref{fig:s1-sorted}).
+
+\begin{photorow}{3.4167}{3}
+  \bphoto{1.3333}{con-s1-all-pieces.jpg}{[DATE, TIME]}{Step 5}{Every piece cut out and laid out by component}{fig:s1-pieces}\hfill
+  \bphoto{1.3333}{con-s1-sorted-pieces.jpg}{[DATE, TIME]}{Step 6}{Pieces sorted by component, ready to be audited}{fig:s1-sorted}\hfill
+  \bphoto{0.75}{con-s1-audit-square.jpg}{[DATE, TIME]}{Step 6}{The set square shows a gap: this edge is not square}{fig:s1-audit}
+\end{photorow}
+
+\begin{mistake}
+    The audit at the end of the session (step 6, done by a person who did not cut) did not go well. Quite a few pieces were off by more than 2\unit{mm}, and some edges were not square (\cref{fig:s1-audit}). This hurt the most on the webs: their sloped edges no longer lined up, so fold lines measured from those edges would have given us webs of two different shapes, and a box with gaps everywhere. We ran out of time to fix this in Session 1, so before Session 2 we wrote a fixes sheet (F1--F10) and a revised build guide that starts again at step 8.
+\end{mistake}
+
+\noindent
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+    \paragraph{Where we stopped.} Every piece was cut, labelled and audited, and the list of what was wrong became the fixes sheet. The pieces were stacked and stored flat until Session 2 (\cref{fig:s1-after}).
+\end{minipage}\hfill
+\setlength{\photoh}{0.3\linewidth}%
+\photoTBA{1.3333}{The workspace \textbf{after} Session 1: cleaned up, pieces stacked and stored}{[DATE, TIME]}{After}{Our workspace at the end of Session 1}{fig:s1-after}
+\par\medskip
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Session 2: Fixes F1--F10 and the Rest of the Build}
+\sessioninfo{[DATE]}{[START]--[END]}{[LOCATION]}{[NAMES]}
+
+Session 2 started with the fixes sheet, then carried on from step 8 of the revised build guide all the way to the finished bridge. Most of our photos are from this session.
+
+\begin{fix}
+    Since the edges of the webs could not be trusted, we stopped measuring from them. On each web half we drew a reference line, labelled REF, a set distance in from a reference corner (F2), then redrew every fold line measured from the REF instead of from the edge (F5, \cref{fig:s2-ref}). This way the shapes made by the fold lines match, even though the pieces themselves don't. To check, we stacked the halves and poked pins through the fold lines (F6, \cref{fig:s2-pins}): the holes lined up on every piece. The rest of the sheet squared the joint ends and trimmed all the diaphragms to the same width (F7, \cref{fig:s2-stack}).
+\end{fix}
+
+\begin{photorow}{2.8333}{3}
+  \photoTBA{1.3333}{The workspace \textbf{before} Session 2, showing the precautions we took to keep it clean}{[DATE, TIME]}{Before}{Our workspace before Session 2}{fig:s2-before}\hfill
+  \photoTBA{0.75}{A web half with its REF line, and the fold lines redrawn from it}{[DATE, TIME]}{F2, F5}{REF line and the redrawn fold lines on a web half}{fig:s2-ref}\hfill
+  \bphoto{0.75}{con-s2-f6-pin-check.jpg}{[DATE, TIME]}{F6}{Poking a pin through the stacked web halves to check that the fold lines match}{fig:s2-pins}
+\end{photorow}
+
+With the fold lines fixed, we joined the two halves of each web with a plate (step 8, \cref{fig:s2-joint}). Our cutting plan put a purple half and a white half in every web, which is why the webs are two-tone (\cref{fig:s2-webs}). One joint failed the light test near its top, so we glued a strip of scrap matboard over it (\cref{fig:s2-strip}). Then we checked the fold lines once more (step 9).
+
+\begin{photorow}{3}{4}
+  \bphoto{0.75}{con-s2-f7-diaphragm-stack.jpg}{[DATE, TIME]}{F7}{The diaphragms clamped in a stack, so they could all be trimmed to the same width}{fig:s2-stack}\hfill
+  \bphoto{0.75}{con-s2-web-joint-weight.jpg}{[DATE, TIME]}{Step 8}{A web joint and its plate drying under a water bottle}{fig:s2-joint}\hfill
+  \bphoto{0.75}{con-s2-web-joint-strip.jpg}{[DATE, TIME]}{Step 8}{Gluing a scrap strip over the joint that failed the light test}{fig:s2-strip}\hfill
+  \bphoto{0.75}{build-webs.jpg}{[DATE, TIME]}{Step 9}{Both webs joined, half purple and half white}{fig:s2-webs}
+\end{photorow}
+
+\begin{mistake}
+    Moving the fold lines in the fixes came back to haunt us. On all four slopes, the bottom glue tabs had shrunk to about 1\unit{mm} wide, far too narrow to glue. We cut those tabs off (\cref{fig:s2-cut}), and made makeshift glue tabs by bending scrap matboard into an L-shape (\cref{fig:s2-strip-glue}). Each one was glued to the inside face of a web, so that one leg forms a new ledge at the old fold line (\cref{fig:s2-ltab}).
+\end{mistake}
+
+\begin{photorow}{2.8333}{3}
+  \photoTBA{0.75}{A slope with its too-narrow glue tab cut off, before the L-shaped tab went on}{[DATE, TIME]}{Step 9}{A slope with its 1\unit{mm} glue tab cut off}{fig:s2-cut}\hfill
+  \bphoto{1.3333}{con-s2-l-strip.jpg}{[DATE, TIME]}{Step 9}{A scrap strip with glue on it, about to become a makeshift glue tab}{fig:s2-strip-glue}\hfill
+  \bphoto{0.75}{build-l-tab.jpg}{[DATE, TIME]}{Step 9}{A makeshift L-shaped glue tab}{fig:s2-ltab}
+\end{photorow}
+
+Next, we marked every support line and diaphragm position perpendicular to the REF (step 10, \cref{fig:s2-marks}), folded the glue tabs against a ruler (step 11, \cref{fig:s2-fold}), glued the diaphragms to the first web (step 12, \cref{fig:s2-diaphragms}), and closed the box with the second web (step 13, \cref{fig:s2-close}).
+
+\begin{photorow}{3}{4}
+  \bphoto{0.75}{con-s2-diaphragm-marks.jpg}{[DATE, TIME]}{Step 10}{Support lines and diaphragm positions marked on a web}{fig:s2-marks}\hfill
+  \bphoto{0.75}{con-s2-tab-fold.jpg}{[DATE, TIME]}{Step 11}{Folding a glue tab against a ruler}{fig:s2-fold}\hfill
+  \bphoto{0.75}{con-s2-diaphragms.jpg}{[DATE, TIME]}{Step 12}{Gluing the diaphragms to the first web}{fig:s2-diaphragms}\hfill
+  \photoTBA{0.75}{The box closed with the second web, all diaphragms inside}{[DATE, TIME]}{Step 13}{The box closed with the second web}{fig:s2-close}
+\end{photorow}
+
+With the box closed, we glued the bottom on (steps 14--15, \cref{fig:s2-bottom}). For the deck, we made sure both splice joints were tight and passed the light test, taped the layers together, and masked off the four 15\unit{mm} glue stripes with masking tape (step 16, \cref{fig:s2-tape,fig:s2-stripes}). We glued between the tape, then peeled it off.
+
+\begin{photorow}{2.8333}{3}
+  \photoTBA{1.3333}{The bottom glued onto the upside-down box, following the bends at the slopes}{[DATE, TIME]}{Step 15}{The bottom glued on}{fig:s2-bottom}\hfill
+  \bphoto{0.75}{con-s2-deck-tape.jpg}{[DATE, TIME]}{Step 16}{Taping off a glue stripe on the deck}{fig:s2-tape}\hfill
+  \bphoto{0.75}{con-s2-deck-stripes.jpg}{[DATE, TIME]}{Step 16}{The deck layers with their glue stripes masked off}{fig:s2-stripes}
+\end{photorow}
+
+Finally, we glued the deck onto the box (step 17, \cref{fig:s2-deck}) and checked the finished bridge against the design (step 18, \cref{fig:s2-done}). Step 17 was where we slipped one last time: the deck ended up shifted lengthwise by 5\unit{mm}, which we fixed after construction (see the post-construction section of our design report).
+
+\begin{photorow}{2.6667}{2}
+  \photoTBA{1.3333}{The deck glued onto the box (side view, ideally with weights or clamps on)}{[DATE, TIME]}{Step 17}{Gluing the deck onto the box}{fig:s2-deck}\hfill
+  \photoTBA{1.3333}{The finished bridge (side view, full length)}{[DATE, TIME]}{Step 18}{The finished bridge}{fig:s2-done}
+\end{photorow}
+
+\noindent
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+    \paragraph{Where we stopped.} The bridge was finished and checked, and the workspace was cleaned up (\cref{fig:s2-after}).
+\end{minipage}\hfill
+\setlength{\photoh}{0.3\linewidth}%
+\photoTBA{1.3333}{The workspace \textbf{after} Session 2: cleaned up, with the finished bridge}{[DATE, TIME]}{After}{Our workspace at the end of Session 2}{fig:s2-after}
+\par\medskip
 
 \section{Time Log}
 % Insert a table made from the time log on the spreadsheet here.
