@@ -24,6 +24,7 @@ flowchart LR
     repo --> alg["algorithm.py<br/><i>the simulator</i>"]
     repo --> calc["calc.py<br/><i>Design 0, Load Case 1</i>"]
     repo --> final["calcsfinal.py<br/><i>Final design, Load Case 2</i>"]
+    repo --> report["DESIGN-REPORT.pdf<br/><i>Design Report</i>"]
     repo --> docs["documents/"]
 
     calc -. uses .-> alg
