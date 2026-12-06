@@ -51,19 +51,20 @@
 % nvm i understand this now its actually not that bad at all
 % just why is the syntax so evil :(
 \usetikzlibrary{fadings}
-\definecolor{GradGreen}{RGB}{205,25,160} % green except its not
+\colorlet{GradGreen}{ThmBlue} % green except its not (was RGB 205,25,160 magenta)
 \pgfdeclarehorizontalshading{btgrad}{100bp}{color(0bp)=(GradGreen); color(38bp)=(GradGreen); color(62bp)=(NumAccent); color(100bp)=(NumAccent)}
-\newcounter{gradtext}
+% text-as-clip-path (render mode 7) instead of a fading: no transparency, so chrome/pdfium shows it too
+\newsavebox{\gradbox}
 \newcommand{\gradtext}[1]{%
-  \stepcounter{gradtext}%
-  \begin{tikzfadingfrompicture}[name=gradfade\thegradtext]
-    \node[inner sep=0pt, text=transparent!0] {#1};
-  \end{tikzfadingfrompicture}%
-  \tikz[baseline=(b.base)]{%
-    \node[inner sep=0pt, text opacity=0] (b) {#1};
-    \shade[path fading=gradfade\thegradtext, fit fading=false,
-           fading transform={shift={(b.center)}}, shading=btgrad, shading angle=-45]
-      (b.south west) rectangle (b.north east);}%
+  \sbox{\gradbox}{#1}%
+  \leavevmode\hbox{%
+    \pdfsave
+    \rlap{\pdfliteral{7 Tr}\usebox{\gradbox}}%
+    \rlap{\tikz[baseline=0pt]{\useasboundingbox (0,0);
+      \shade[shading=btgrad, shading angle=-45]
+        (0,-\dp\gradbox) rectangle (\wd\gradbox,\ht\gradbox);}}%
+    \pdfrestore
+    \phantom{\usebox{\gradbox}}}%
 }
 \renewcommand*{\sectionformat}{\gradtext{\numbigger[1.5]{\thesection}}\enskip}
 
