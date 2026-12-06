@@ -22,6 +22,7 @@
     <button data-view="iso" class="on">3D</button><button data-view="side">Side</button><button data-view="end">End</button><button data-view="top">Top</button>
   </div>
   <label class="check" title="Make the side of the beam facing you see-through so the diaphragms show"><input type="checkbox" id="xray"> X-ray front</label>
+  <label class="check" title="In x-ray, write each diaphragm's position next to it"><input type="checkbox" id="diaLabels"> Diaphragm labels</label>
 </div>
 
 <!-- ############################## left: bridge editor ############################## -->
@@ -231,6 +232,7 @@
       <div class="seg small" id="heatSeg"><button data-v="pos" class="on">Demand here</button><button data-v="env">Envelope</button><button data-v="off">Plain</button></div>
       <label class="check"><input type="checkbox" id="showForces" checked> Forces</label>
       <label class="check"><input type="checkbox" id="showTrain" checked> Train</label>
+      <label class="check" title="Mark where the moving train run says the bridge fails"><input type="checkbox" id="showFail"> Failure label</label>
       <span class="heat-legend">0%<i></i>200%+ of capacity</span>
     </div>
   </div>

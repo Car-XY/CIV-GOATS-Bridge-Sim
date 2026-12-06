@@ -721,8 +721,8 @@ function pushScene() {
   };
   view.setScene({
     rows, D, Hmax, dias: [...S.dias], selX: S.rows[sel] ? S.rows[sel].xc : null,
-    heat: !!util, util, train, showTrain: $("showTrain").checked, showForces: $("showForces").checked, xray: $("xray").checked,
-    fail: result ? { x: result.x_fail, label: `Envelope: ${fmt(result.p_fail, 0)} N · ${MODE_LABEL[result.mode] || result.mode} @ ${fmt(result.x_fail, 0)} mm` } : null,
+    heat: !!util, util, train, showTrain: $("showTrain").checked, showForces: $("showForces").checked, xray: $("xray").checked, diaLabels: $("diaLabels").checked,
+    fail: result && $("showFail").checked ? { x: result.x_fail, label: `Envelope: ${fmt(result.p_fail, 0)} N · ${MODE_LABEL[result.mode] || result.mode} @ ${fmt(result.x_fail, 0)} mm` } : null,
   });
 }
 
@@ -1348,6 +1348,8 @@ $("maxVBtn").onclick = () => (result ? setLead(result.worst_v_lead) : flash("Run
 $("showForces").onchange = pushScene;
 $("showTrain").onchange = pushScene;
 $("xray").onchange = pushScene;
+$("diaLabels").onchange = pushScene;
+$("showFail").onchange = pushScene;
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
 window.addEventListener("resize", () => { layoutBars(); drawCharts(); });
 

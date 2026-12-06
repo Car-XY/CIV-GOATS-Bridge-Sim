@@ -321,7 +321,7 @@ const View3D = (() => {
           if (!q.every(Boolean)) continue;
           g.beginPath(); q.forEach((pt, i) => (i ? g.lineTo(pt[0], pt[1]) : g.moveTo(pt[0], pt[1]))); g.closePath(); g.stroke();
           const lp = project([d, p.bot[2] - 18, eye[2] >= 0 ? p.bot[1] : p.bot[0]]);
-          if (lp) tag(lp[0], lp[1] + 14, `◫ ${Math.round(d)} mm`, "#5fb0ff");
+          if (lp && scene.diaLabels) tag(lp[0], lp[1] + 14, `◫ ${Math.round(d)} mm`, "#5fb0ff");
         }
       }
 
