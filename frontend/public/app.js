@@ -29,6 +29,37 @@ const DESIGN0 = () => ({
   glue: 1,
 });
 
+// every design from the "Design journey" in the bridge desk dashboard, for the "Load design" menu.
+// numbers come from its side views + cross-sections. H is the total height (deck layers sit inside it),
+// layer counts apply from their row onwards, so a row is put wherever the deck layer or web doubler starts/stops.
+// V1S has the same geometry as V1 (only the glue under the extra deck layer is striped, the sim can't see that)
+const dsec = (xc, H, nt, o = {}) => ({ xc, H: r4(H), bft: 104, bfb: 64, nt, nb: 1, nw: 1, bg: 5, ...o });
+const V1_DIAS = [0, 100, 200, 300, 450, 600, 750, 900, 1000, 1100, 1200];
+const v1Design = () => ({
+  rows: [dsec(0, 100, 1), dsec(80, 100, 2), dsec(250, 100, 2), dsec(440, 135, 2), dsec(760, 135, 2), dsec(950, 100, 2), dsec(1120, 100, 1), dsec(1200, 100, 1)]
+    .map((r) => ({ ...r, bg: 8 })),
+  dias: [...V1_DIAS], glue: 1,
+});
+const m1H = (x) => 60 + (83 * (x - 35)) / 385; // 60 mm at x = 35 sloping to 143 mm at x = 420
+const m1Row = (xc, H, nt, nw) => dsec(xc, H, nt, { bft: 101, nw, bg: 7 });
+const DESIGNS = {
+  d0: { name: "Design 0 · handout bridge (248 N)", make: DESIGN0 },
+  d1: { name: "Design 1 · narrow box, double deck (902 N)", make: () => ({ rows: [dsec(0, 100, 2), dsec(1200, 100, 2)], dias: [0, 400, 800, 1200], glue: 1 }) },
+  d1b: { name: "Design 1b · deeper everywhere (853 N)", make: () => ({ rows: [dsec(0, 120, 2), dsec(1200, 120, 2)], dias: [0, 400, 800, 1200], glue: 1 }) },
+  d2: { name: "Design 2 · haunched box (1,021 N)", make: () => ({
+    rows: [dsec(0, 100, 2), dsec(250, 100, 2), dsec(440, 135, 2), dsec(760, 135, 2), dsec(950, 100, 2), dsec(1200, 100, 2)],
+    dias: [0, 400, 800, 1200], glue: 1 }) },
+  v1: { name: "V1 · strong ends, middle deck layer (1,295 N)", make: v1Design },
+  m1: { name: "M1 · max strength, not built (1,368 N)", make: () => ({
+    rows: [m1Row(0, 60, 1, 2), m1Row(35, 60, 1, 2), m1Row(90, m1H(90), 2, 2), m1Row(155, m1H(155), 2, 1), m1Row(420, 143, 2, 1), m1Row(780, 143, 2, 1),
+      m1Row(1045, m1H(155), 2, 2), m1Row(1110, m1H(90), 1, 2), m1Row(1165, 60, 1, 2), m1Row(1200, 60, 1, 2)],
+    dias: [0, 200, 400, 600, 800, 1000, 1200], glue: 1 }) },
+  g1: { name: "G1 · all-solid glue fallback (1,215 N)", make: () => ({
+    rows: [dsec(0, 120, 1), dsec(110, 120, 2), dsec(390, 120, 2), dsec(550, 130, 2), dsec(650, 130, 2), dsec(810, 120, 2), dsec(1090, 120, 1), dsec(1200, 120, 1)],
+    dias: [...V1_DIAS], glue: 1 }) },
+  v1s: { name: "V1S · final, built (1,295 N)", make: v1Design },
+};
+
 let S = DESIGN0(); // the design being edited (rows, diaphragms, glue layers)
 let sel = 0;       // selected table row
 let result = null;        // moving train result (the envelope one)
@@ -1296,7 +1327,18 @@ $("liveToggle").addEventListener("change", (e) => { if (e.target.checked && $("r
 $("runBtn").onclick = run;
 $("runIcon").onclick = run;
 $("csvBtn").onclick = downloadCsv;
-$("resetBtn").onclick = () => { S = DESIGN0(); sel = 0; $("glueLayers").value = 1; renderDias(); refresh(); };
+// swaps the editor over to one design (reset = design 0)
+function loadDesign(k) {
+  S = DESIGNS[k].make(); sel = 0;
+  $("glueLayers").value = S.glue;
+  $("designPick").value = k;
+  renderDias(); refresh();
+}
+$("designPick").innerHTML = '<option value="" disabled>Load a design…</option>' +
+  Object.entries(DESIGNS).map(([k, d]) => `<option value="${k}">${esc(d.name)}</option>`).join("");
+$("designPick").value = "d0";
+$("designPick").addEventListener("change", (e) => e.target.value && loadDesign(e.target.value));
+$("resetBtn").onclick = () => loadDesign("d0");
 $("leadSlider").addEventListener("input", (e) => { if (playing) togglePlay(); setLead(e.target.value, true); });
 $("leadInput").addEventListener("change", (e) => setLead(e.target.value));
 $("playBtn").onclick = togglePlay;
@@ -1306,12 +1348,6 @@ $("maxVBtn").onclick = () => (result ? setLead(result.worst_v_lead) : flash("Run
 $("showForces").onchange = pushScene;
 $("showTrain").onchange = pushScene;
 $("xray").onchange = pushScene;
-// sun button next to 3D: light ui on/off. only the panels change, the 3d view + charts stay as they are. dark is the default
-$("themeBtn").onclick = () => {
-  const on = document.documentElement.classList.toggle("light");
-  $("themeBtn").setAttribute("aria-pressed", on);
-  $("themeBtn").title = on ? "Dark mode" : "Light mode";
-};
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
 window.addEventListener("resize", () => { layoutBars(); drawCharts(); });
 

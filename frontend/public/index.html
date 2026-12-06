@@ -21,7 +21,6 @@
   <div class="seg small" id="viewSeg">
     <button data-view="iso" class="on">3D</button><button data-view="side">Side</button><button data-view="end">End</button><button data-view="top">Top</button>
   </div>
-  <button class="icon-btn" id="themeBtn" title="Light mode" aria-pressed="false">☀</button>
   <label class="check" title="Make the side of the beam facing you see-through so the diaphragms show"><input type="checkbox" id="xray"> X-ray front</label>
 </div>
 
@@ -36,6 +35,8 @@
       <!-- one row per cross-section. app.js fills in tbody -->
       <h3><span class="caret">▼</span>Cross-sections <span class="hint">mm</span></h3>
       <div class="group-body">
+        <!-- the designs from the dashboard's design journey. app.js fills in the options -->
+        <div class="field"><label for="designPick">Load design</label><select id="designPick" title="Replace the rows and diaphragms with one of the designs from the design journey"></select></div>
         <div class="table-wrap">
           <table id="rowsTable">
             <thead>
