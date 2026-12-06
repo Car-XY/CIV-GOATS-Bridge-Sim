@@ -15,7 +15,7 @@
 \newpage
 
 \section{Design 0} \vspace{-0.5em} \label{d0}
-Here are our hand calculations to determine the \textbf{FoS against failure} and \textbf{failure mode} for Design 0 under a moving $400\unit{N}$ train according to Load Case 1. 
+Here are our hand calculations to determine the \textbf{FoS against failure} and \textbf{failure mode} for Design 0 under a moving $400\unit{N}$ train according to Load Case 1.
 \vspace{-0.5em}
 \enlargethispage{3cm} % this feels so wrong to do but that's ok
                       % wait you're actually reading the latex source???
@@ -56,7 +56,7 @@ Here are the \textbf{shear force} and \textbf{bending moment envelopes} that we 
 \begin{center}
     \makebox[\linewidth][c]{\includegraphics[width=\dimexpr\linewidth+2\btCodeGrow\relax]{../images/plots1b.png}}
 \end{center}
-% two separate images because originally they were split betweeen pages, but our document layout/structure has since been modified. 
+% two separate images because originally they were split betweeen pages, but our document layout/structure has since been modified.
 
 \newpage
 \section{Our Design} \vspace{-0.5em} \label{df}
@@ -69,7 +69,7 @@ Here are the \textbf{shear force} and \textbf{bending moment envelopes} that we 
 %  -> brighten image background so it blends more with pure white
 %  -> brighten image to remove shadows
 %  -> remove intrusive erased work
-%  -> slightly darken pencil markings 
+%  -> slightly darken pencil markings
 %  -> in the design 0 calcs it also made the grid lines bluer, however this is not a requirement
 %  -> make sure you tell claude to keep the image as close as it can to resembling real, scanned, handwritten work (so it doesn't do risky edits, such as removing the erased pencil marks spanning multiple boxes)
 %  -> add red box around failure mode (yourself)
@@ -126,13 +126,13 @@ Here are the \textbf{shear force} and \textbf{bending moment envelopes} that we 
 \newpage
 \section{Our Scripts}
 \begin{foreword}
-    The repository containing all of our \mintinline{text}{.py} and \mintinline{text}{.tex} files can be found \href{https://github.com/Car-XY/CIV-GOATS-Bridge-Sim}{here}, if you would prefer to read it there. 
+    The repository containing all of our \mintinline{text}{.py} and \mintinline{text}{.tex} files can be found \href{https://github.com/Car-XY/CIV-GOATS-Bridge-Sim}{here}, if you would prefer to read it there.
 \end{foreword}
 \paragraph{Script} Here is our main script, \mintinline{text}{algorithm.py}, which contains all of the required functions as per the MATLAB pseudocode. The libraries we used were NumPy and Matplotlib.
 \input{algorithm.tex} % wow theres syntax hightlighting so cool wow
 \vspace{1em}
 \begin{remark}
-    We have two helper scripts \mintinline{text}{calc.py} and \mintinline{text}{calcsfinal.py} which were used to format the output for sections \ref{d0} and \ref{df} as required. 
+    We have two helper scripts \mintinline{text}{calc.py} and \mintinline{text}{calcsfinal.py} which were used to format the output for sections \ref{d0} and \ref{df} as required.
 \end{remark}
 
 \end{document}
